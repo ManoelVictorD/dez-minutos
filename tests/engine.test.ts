@@ -173,3 +173,15 @@ describe('engine — fuzz de entrada (A46)', () => {
     }
   });
 });
+
+describe('auditoria 13/12 — chaves herdadas não são dificuldade/modo', () => {
+  it('criarJogo com __proto__/constructor/toString cai no padrão seguro', () => {
+    for (const lixo of ['__proto__', 'constructor', 'toString', 'hasOwnProperty']) {
+      const e = criarJogo(lixo as never, lixo as never);
+      expect(e.dificuldade).toBe('normal');
+      expect(e.modo).toBe('classico');
+      expect(Number.isFinite(e.tempoRestanteSeg)).toBe(true);
+      expect(dicasRestantes(e)).not.toBeNaN();
+    }
+  });
+});

@@ -54,7 +54,7 @@ export default function App() {
   }
 
   function escolherAcao(indice: number) {
-    if (!jogo || !inspecionando) return;
+    if (!jogo || !inspecionando || pausado) return; // pausa pausa de verdade (auditoria 13/12)
     const { estado, resultado } = tentarEliminar(jogo, inspecionando.id, indice);
     setJogo(estado);
     if (resultado.tipo === 'eliminado') {
@@ -66,7 +66,7 @@ export default function App() {
   }
 
   function clicarDistracao(id: string) {
-    if (!jogo) return;
+    if (!jogo || pausado) return;
     const { estado, resultado } = clicarSeguro(jogo, id);
     setJogo(estado);
     if (resultado.tipo === 'seguro') {
@@ -77,7 +77,7 @@ export default function App() {
   }
 
   function usarDica() {
-    if (!jogo) return;
+    if (!jogo || pausado) return;
     const { estado, dica } = pedirDica(jogo);
     setJogo(estado);
     setDicaAtual(dica ? `Dica: ${dica}` : 'Sem dicas restantes nesta dificuldade.');
@@ -95,9 +95,14 @@ export default function App() {
       dataISO: new Date().toISOString(),
     });
     setPlacar(novo);
-    salvarPlacar(novo);
-    setSalvo(true);
-    setFeedback('Recorde salvo no placar local deste aparelho.');
+    // Honestidade de estado (auditoria 13/12): se o storage falhar,
+    // não afirmar que salvou.
+    if (salvarPlacar(novo)) {
+      setSalvo(true);
+      setFeedback('Recorde salvo no placar local deste aparelho.');
+    } else {
+      setFeedback('Não foi possível salvar o recorde neste aparelho (armazenamento indisponível).');
+    }
   }
 
   const restantesNoComodo = (comodoId: string) =>
@@ -237,7 +242,7 @@ export default function App() {
                           className={`objeto-cena ${eliminado ? 'eliminado' : 'com-agua'}`}
                           style={{ left: `${f.x}%`, top: `${f.y}%` }}
                           aria-label={eliminado ? `${f.nome} — foco eliminado` : `Inspecionar: ${f.nome}`}
-                          onClick={() => { setInspecionando(f); painelRef.current?.focus(); }}>
+                          onClick={() => { if (pausado) return; setInspecionando(f); painelRef.current?.focus(); }}>
                           <span className="icone" aria-hidden="true">{eliminado ? '✅' : f.icone}</span>
                           {DIFICULDADES[jogo.dificuldade].mostraRotulos && (
                             <span className="rotulo">{eliminado ? 'Eliminado' : f.nome}</span>
@@ -291,7 +296,7 @@ export default function App() {
                       Desistir e voltar
                     </button>
                   </div>
-                  {pausado && <p className="mt-2 font-bold text-coral-700">Vistoria pausada — o relógio parou.</p>}
+                  {pausado && <p className="mt-2 font-bold text-coral-700">Vistoria pausada — relógio e ações parados. Toque em Continuar para retomar.</p>}
                   {dicaAtual && <p className="mt-2 font-semibold text-folha-800">{dicaAtual}</p>}
                 </>
               )}

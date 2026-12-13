@@ -87,3 +87,17 @@ describe('storage — fuzz (A46)', () => {
     }
   });
 });
+
+describe('auditoria 13/12 — placar', () => {
+  it('nome sem bidi/zero-width e sem partir surrogate', () => {
+    expect(sanitizarNome('Ana\u202Eevil\u200B')).not.toMatch(/[\u202E\u200B]/);
+    const cortado = sanitizarNome('a'.repeat(23) + '\u{1F600}\u{1F600}');
+    expect(cortado).not.toMatch(/[\uD800-\uDBFF]$/);
+  });
+  it('recorde impossível é recusado', () => {
+    const base = { nome: 'A', pontos: 100, dificuldade: 'facil', modo: 'classico', focos: 13, tempoSeg: 60, dataISO: new Date().toISOString() };
+    expect(validarRecorde({ ...base, pontos: 100000 })).toBeNull();
+    expect(validarRecorde({ ...base, dataISO: '9999-01-01T00:00:00.000Z' })).toBeNull();
+    expect(validarRecorde(base)).not.toBeNull();
+  });
+});

@@ -25,8 +25,8 @@ export interface EstadoJogo {
 }
 
 export function criarJogo(dificuldade: Dificuldade, modo: Modo): EstadoJogo {
-  const dif = DIFICULDADES[dificuldade] ? dificuldade : 'normal';
-  const md = MODOS[modo] ? modo : 'classico';
+  const dif = Object.hasOwn(DIFICULDADES, dificuldade) ? dificuldade : 'normal'; // auditoria 13/12: chave herdada (__proto__/constructor) não é dificuldade
+  const md = Object.hasOwn(MODOS, modo) ? modo : 'classico';
   return {
     fase: 'jogando', dificuldade: dif, modo: md,
     tempoRestanteSeg: MODOS[md].segundos, tempoDecorridoSeg: 0,
