@@ -49,8 +49,4 @@ automaticamente.
 
 ## Canary A49
 
-Tentativa única de criação de token web em canarytokens.org em 13/12/2026:
-a requisição não retornou (serviço sem resposta, nenhum arquivo de resposta
-gerado) — evidência registrada no log do lote. Nenhuma URL canary foi
-acessada. A URL entra no README/THREAT-MODEL quando o serviço responder;
-a publicação não foi travada por isso (melhoria pendente, A49 é P2).
+- **Canary token (A49) PLANTADA 13/12/2026:** https://canarytokens.com/terms/rrlf1nstnc18pxcx2frtgpam5/submit.aspx — alerta para o e-mail de monitoramento do mantenedor se acessada. Tipo URL (nunca credencial); nunca acessada por nós.

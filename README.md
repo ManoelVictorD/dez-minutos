@@ -92,6 +92,8 @@ trava A51, TruffleHog, Semgrep + CodeQL, Trivy, ZAP, OSSF Scorecard, Socket
 Firewall, SBOM CycloneDX, actions fixadas por SHA com `actions.lock`.
 Detalhes em [SECURITY.md](SECURITY.md) e [THREAT-MODEL.md](THREAT-MODEL.md).
 
+- **Canary token (A49):** tripwire de detecção — https://canarytokens.com/terms/rrlf1nstnc18pxcx2frtgpam5/submit.aspx — se alguém acessar essa URL, um alerta vai para o e-mail de monitoramento do mantenedor. Tipo URL, nunca credencial; a URL nunca é acessada por nós.
+
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
