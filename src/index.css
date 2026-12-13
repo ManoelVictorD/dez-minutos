@@ -1,0 +1,98 @@
+@import "tailwindcss";
+
+/*
+ * Identidade do Dez Minutos — "quintal brasileiro depois da chuva":
+ * verde-folha, coral e areia. Nada de navy/teal/âmbar (marca Armadaine)
+ * nem da paleta de outro projeto do programa.
+ */
+@theme {
+  --color-areia-50: #fdf8ec;
+  --color-areia-100: #f6ebd8;
+  --color-areia-200: #ead9b8;
+  --color-areia-300: #dcc394;
+  --color-folha-950: #10281a;
+  --color-folha-900: #17301f;
+  --color-folha-800: #1e6b3a;
+  --color-folha-700: #25804a;
+  --color-folha-600: #2f9e44;
+  --color-folha-100: #dcf2e2;
+  --color-coral-700: #c93a26;
+  --color-coral-600: #e04a32;
+  --color-coral-500: #ff6b57;
+  --color-coral-100: #ffe3dc;
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-sans: "Inter Variable", "Segoe UI", system-ui, sans-serif;
+  --font-mono: ui-monospace, "Cascadia Mono", "SF Mono", Menlo, monospace;
+}
+
+html { background-color: #f6ebd8; }
+body {
+  font-family: var(--font-sans);
+  background-color: #f6ebd8;
+  color: #17301f;
+}
+
+/* Foco visível forte em tudo que é interativo (acessibilidade). */
+:focus-visible {
+  outline: 3px solid #c93a26;
+  outline-offset: 2px;
+  border-radius: 6px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}
+
+.cena {
+  position: relative;
+  min-height: 340px;
+  border-radius: 20px;
+  border: 3px solid #1e6b3a;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 60% 34% at 82% 8%, rgba(255, 107, 87, 0.35), transparent 70%),
+    linear-gradient(180deg, #fdf8ec 0%, #f6ebd8 55%, #dcc394 55.2%, #ead9b8 100%);
+}
+.cena-laje {
+  background:
+    radial-gradient(ellipse 50% 30% at 85% 10%, rgba(255, 107, 87, 0.45), transparent 70%),
+    linear-gradient(180deg, #fdf8ec 0%, #f6ebd8 48%, #cbb27f 48.2%, #ead9b8 100%);
+}
+.cena-quintal {
+  background:
+    radial-gradient(ellipse 55% 32% at 12% 6%, rgba(47, 158, 68, 0.35), transparent 70%),
+    linear-gradient(180deg, #fdf8ec 0%, #eef3d8 52%, #b7d99a 52.2%, #8fbf74 100%);
+}
+
+.objeto-cena {
+  position: absolute;
+  transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 2px;
+  min-width: 56px;
+  min-height: 56px;
+  padding: 6px 8px;
+  border-radius: 16px;
+  border: 2px solid transparent;
+  background: rgba(253, 248, 236, 0.82);
+  cursor: pointer;
+  transition: transform 120ms ease, border-color 120ms ease;
+}
+.objeto-cena:hover { border-color: #1e6b3a; transform: translate(-50%, -52%); }
+.objeto-cena .icone { font-size: 30px; line-height: 1; }
+.objeto-cena .rotulo {
+  font-size: 11px; font-weight: 700; color: #17301f;
+  max-width: 110px; text-align: center; line-height: 1.15;
+}
+.objeto-cena.eliminado {
+  background: #dcf2e2; border-color: #1e6b3a; cursor: default; opacity: 0.92;
+}
+.objeto-cena.eliminado .icone { filter: grayscale(0.4); }
+
+@keyframes pulso-agua {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(255, 107, 87, 0.55); }
+  50% { box-shadow: 0 0 0 9px rgba(255, 107, 87, 0); }
+}
+.objeto-cena.com-agua { animation: pulso-agua 2.2s ease-in-out infinite; }
