@@ -97,3 +97,6 @@ Detalhes em [SECURITY.md](SECURITY.md) e [THREAT-MODEL.md](THREAT-MODEL.md).
 ## Licença
 
 MIT — veja [LICENSE](LICENSE). Feito por Manoel Victor Duarte.
+
+
+Matriz de camadas de testes (baseline A65): [docs/MATRIZ-TESTES.md](docs/MATRIZ-TESTES.md).
