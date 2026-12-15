@@ -101,7 +101,7 @@ superfície inexistente — probabilidade baixa nunca exclui ameaça.
 | 26 | Desktop auto-update/segredo binário | N/A | superfície inexistente neste repo (desktop) — nunca por improbabilidade |
 | 27 | Insider/offboarding | aplicável | controles da baseline + evidência em CI (ver acima) |
 | 28 | Físico: tela/dispositivo | aplicável | controles da baseline + evidência em CI (ver acima) |
-| 29 | Privacidade/LGPD/RIPD | N/A | superfície inexistente neste repo (auth/backend/dados) — nunca por improbabilidade |
+| 29 | Privacidade/LGPD/RIPD | aplicável (minimizado) | Nome do placar é dado pessoal local minimizado, só no aparelho, sem envio; tratamento conforme registrado — não é superfície inexistente |
 | 30 | Webhook replay/pagamento | N/A | superfície inexistente neste repo (pagamento) — nunca por improbabilidade |
 | 31 | Race/TOCTOU | N/A | superfície inexistente neste repo (auth/backend) — nunca por improbabilidade |
 | 32 | DNS takeover/email spoof | aplicável | controles da baseline + evidência em CI (ver acima) |
