@@ -109,7 +109,7 @@ export default function App() {
     focosPartida.filter((f) => f.comodo === comodoId && !(jogo?.eliminados.includes(f.id))).length;
 
   return (
-    <div className="mx-auto max-w-5xl px-4 pb-16">
+    <div className="mx-auto max-w-7xl px-4 pb-16">
       <header className="pt-8 pb-4 text-center">
         <p className="text-sm font-bold tracking-widest text-coral-700 uppercase">10 minutos por semana contra a dengue</p>
         <h1 className="font-display text-5xl font-black text-folha-900">Dez Minutos</h1>
@@ -135,7 +135,8 @@ export default function App() {
       {aba === 'jogar' && (
         <main>
           {!jogo && (
-            <section aria-label="Preparar a vistoria" className="rounded-3xl border-2 border-folha-800 bg-areia-50 p-6">
+            <section aria-label="Preparar a vistoria" className="grid gap-6 rounded-3xl border-2 border-folha-800 bg-areia-50 p-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
+              <div>
               <h2 className="font-display text-2xl font-bold text-folha-900">Como jogar</h2>
               <ol className="mt-2 list-decimal space-y-1 pl-6 text-folha-900">
                 <li>Escolha a dificuldade e o modo de relógio.</li>
@@ -180,6 +181,38 @@ export default function App() {
                 Jogo educativo baseado nas orientações públicas do Ministério da Saúde.
                 Não substitui a vistoria real nem a visita do agente de endemias.
               </p>
+              </div>
+              {/* Palco da casa: o jogo abria num card central estreito, sem
+                  palco visual (auditoria de design 16/12/2026). Corte da
+                  casa com os 5 cômodos da vistoria e o relógio da campanha. */}
+              <figure className="flex flex-col justify-center rounded-3xl bg-folha-800 p-5 text-areia-50" aria-label="Palco: corte da casa com os cinco cômodos da vistoria">
+                <svg viewBox="0 0 420 300" role="img" aria-label="Casa em corte: quintal, cozinha, banheiro, quarto e sala, com focos de água parada marcados" className="w-full">
+                  <polygon points="30,90 210,20 390,90" fill="#b3402a" />
+                  <rect x="55" y="90" width="310" height="180" rx="6" fill="#f7efdc" />
+                  <line x1="160" y1="90" x2="160" y2="270" stroke="#1d4d33" strokeWidth="4" />
+                  <line x1="265" y1="90" x2="265" y2="270" stroke="#1d4d33" strokeWidth="4" />
+                  <line x1="55" y1="180" x2="365" y2="180" stroke="#1d4d33" strokeWidth="4" />
+                  <text x="80" y="118" fontSize="15" fontWeight="700" fill="#1d4d33">Quintal</text>
+                  <text x="182" y="118" fontSize="15" fontWeight="700" fill="#1d4d33">Cozinha</text>
+                  <text x="282" y="118" fontSize="15" fontWeight="700" fill="#1d4d33">Banheiro</text>
+                  <text x="85" y="208" fontSize="15" fontWeight="700" fill="#1d4d33">Quarto</text>
+                  <text x="215" y="208" fontSize="15" fontWeight="700" fill="#1d4d33">Sala</text>
+                  <circle cx="105" cy="150" r="11" fill="#2e86ab" />
+                  <circle cx="212" cy="150" r="11" fill="#2e86ab" />
+                  <circle cx="315" cy="150" r="11" fill="#2e86ab" />
+                  <circle cx="110" cy="240" r="11" fill="#2e86ab" />
+                  <circle cx="300" cy="240" r="11" fill="#2e86ab" />
+                  <text x="105" y="155" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffffff">!</text>
+                  <text x="212" y="155" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffffff">!</text>
+                  <text x="315" y="155" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffffff">!</text>
+                  <text x="110" y="245" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffffff">!</text>
+                  <text x="300" y="245" textAnchor="middle" fontSize="12" fontWeight="800" fill="#ffffff">!</text>
+                </svg>
+                <figcaption className="mt-3 flex items-center justify-between gap-3">
+                  <span className="text-sm font-bold">5 cômodos, focos escondidos em cada um</span>
+                  <span className="rounded-full bg-areia-50 px-3 py-1 font-mono text-lg font-black text-folha-900">10:00</span>
+                </figcaption>
+              </figure>
             </section>
           )}
 
