@@ -120,7 +120,7 @@ export default function App() {
         </p>
       </header>
 
-      <nav aria-label="Seções do jogo" className="mb-6 flex flex-wrap justify-center gap-2">
+      <nav aria-label="Seções do jogo" role="tablist" className="mb-6 flex flex-wrap justify-center gap-2">
         {ABAS.map((a) => (
           <button
             key={a.id} type="button" role="tab" aria-selected={aba === a.id}

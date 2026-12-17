@@ -1,0 +1,7 @@
+{
+  "serve": "dist",
+  "base": "/dez-minutos/",
+  "tools": ".",
+  "maxDiff": 0.08,
+  "estados": "dez-minutos"
+}
