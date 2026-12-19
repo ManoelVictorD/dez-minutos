@@ -133,7 +133,7 @@ export default function App() {
       </nav>
 
       {aba === 'jogar' && (
-        <main>
+        <main id="conteudo" tabIndex={-1}>
           {!jogo && (
             <section aria-label="Preparar a vistoria" className="grid gap-6 rounded-3xl border-2 border-folha-800 bg-areia-50 p-6 lg:grid-cols-[minmax(0,1.15fr)_minmax(0,0.85fr)]">
               <div>
@@ -386,7 +386,7 @@ export default function App() {
       )}
 
       {aba === 'guia' && (
-        <main>
+        <main id="conteudo" tabIndex={-1}>
           <h2 className="font-display text-3xl font-black text-folha-900">Guia dos 13 focos</h2>
           <p className="mt-2 max-w-3xl text-folha-900">
             Checklist jogável <strong>baseado nas orientações públicas</strong> do Ministério da
@@ -412,7 +412,7 @@ export default function App() {
       )}
 
       {aba === 'recordes' && (
-        <main>
+        <main id="conteudo" tabIndex={-1}>
           <h2 className="font-display text-3xl font-black text-folha-900">Recordes neste aparelho</h2>
           <p className="mt-2 text-folha-900">Placar 100% local: fica no seu navegador, nada sai daqui.</p>
           {placar.length === 0 ? (
@@ -454,7 +454,7 @@ export default function App() {
       )}
 
       {aba === 'fontes' && (
-        <main className="rounded-3xl bg-areia-50 p-6 ring-2 ring-areia-300">
+        <main id="conteudo" tabIndex={-1} className="rounded-3xl bg-areia-50 p-6 ring-2 ring-areia-300">
           <h2 className="font-display text-3xl font-black text-folha-900">Fontes e limites</h2>
           <p className="mt-2 text-folha-900">
             A campanha dos <strong>10 minutos por semana</strong> é do Ministério da Saúde e da
