@@ -14,6 +14,10 @@ telhado), inspeciona os objetos, e para cada foco escolhe a ação que realmente
 elimina o criadouro. Acertou, aprende o porquê; errou, aprende também — com a
 explicação na tela.
 
+## Captura de tela
+
+![Captura de tela da interface do projeto](tests/visual-baselines/desktop.png)
+
 ## Como jogar
 
 1. Escolha a **dificuldade**: Fácil (8 focos, dicas ilimitadas), Normal (os 13
