@@ -62,7 +62,7 @@ describe("ESP-14 carga/estresse/soak/spike sobre o artefato servido", () => {
     base = `http://127.0.0.1:${String((servidor.address() as { port: number }).port)}`;
   });
   afterAll(async () => { await new Promise<void>((r) => servidor.close(() => r())); });
-  async function rajada(total, concorrencia) {
+  async function rajada(total: number, concorrencia: number) {
     const tempos: number[] = []; let erros = 0; let proximo = 0;
     async function trabalhador() {
       while (proximo < total) {
