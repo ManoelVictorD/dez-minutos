@@ -125,7 +125,7 @@ describe("ESP-14 pentest de superficie", () => {
 
 describe("ESP-14 snapshot estrutural", () => {
   it("estrutura da pagina igual ao snapshot versionado", () => {
-    const snap = JSON.parse(ler(CFG.snapshotFile));
+    const snap = JSON.parse(ler(CFG.snapshotFile ?? ""));
     const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((m) => m[1]).sort();
     const titulos = [...html.matchAll(/<h([1-6])[^>]*>([^<]*)</g)]
       .map((m) => `h${m[1]}:${m[2].trim()}`);
@@ -167,7 +167,7 @@ describe("ESP-14 dispositivo e responsivo", () => {
 describe("ESP-14 caos/resiliencia", () => {
   itLongo("servidor que trava: cliente com timeout falha rapido e se recupera", async () => {
     let travar = true;
-    const servidor = createServer((req, res) => {
+    const servidor = createServer((_req, res) => {
       if (travar) return; // nunca responde: injecao de falha
       res.writeHead(200); res.end("ok");
     });
