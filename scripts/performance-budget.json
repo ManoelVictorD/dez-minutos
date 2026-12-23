@@ -1,8 +1,8 @@
 {
-  "budgetBytes": 93315,
-  "measuredBytes": 74652,
-  "measuredAt": "2026-12-16",
-  "measuredHead": "a2a8e28a195f7b7e821bb45b60223a894c127955",
+  "budgetBytes": 121100,
+  "measuredBytes": 96880,
+  "measuredAt": "2026-12-23",
+  "measuredHead": "bd1edf6a553a80c7eb0974edb6b171141a07662e",
   "factor": 1.25,
   "directories": [
     "docs",
@@ -10,9 +10,9 @@
     "src"
   ],
   "perDirectoryBytes": {
-    "docs": 16250,
+    "docs": 38318,
     "public": 524,
-    "src": 57878
+    "src": 58038
   },
-  "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado."
+  "note": "Ratchet A86/F65: budgetBytes = measuredBytes (soma dos bytes de src/, docs/, web/ e public/ existentes na árvore do HEAD medido) x 1,25, arredondado para cima. Só sobe com medição nova registrada aqui; nunca abaixo do que já foi alcançado. Medição nova em 2026-12-23 após OST (A131) e Kano (A158) em docs/PRODUTO.md."
 }
