@@ -152,9 +152,9 @@ export function formatarTempo(segundos: unknown): string {
 
 /** Conceito final da vistoria, em linguagem de agente de endemias. */
 export function conceito(estado: EstadoJogo): string {
-  if (estado.fase === 'derrota') return 'O relógio venceu — mas cada foco que você aprendeu aqui é um foco a menos na sua casa.';
+  if (estado.fase === 'derrota') return 'O relógio venceu, mas cada foco que você aprendeu aqui é um foco a menos na sua casa.';
   if (estado.fase !== 'vitoria') return 'Vistoria em andamento.';
   if (estado.erros === 0 && estado.cliquesSeguros === 0) return 'Vistoria perfeita: olho de agente de endemias.';
   if (estado.erros <= 2) return 'Casa protegida: vistoria de quem já tem o hábito semanal.';
-  return 'Casa protegida — na próxima semana, a vistoria sai ainda mais rápida.';
+  return 'Casa protegida, na próxima semana, a vistoria sai ainda mais rápida.';
 }

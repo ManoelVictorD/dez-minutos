@@ -115,7 +115,7 @@ export default function App() {
         <h1 className="font-display text-5xl font-black text-folha-900">Dez Minutos</h1>
         <p className="mx-auto mt-2 max-w-2xl text-folha-900">
           Percorra a casa e o quintal, ache os focos do <em>Aedes aegypti</em> e elimine
-          cada um com a ação certa — antes que o relógio acabe. O que você aprende aqui,
+          cada um com a ação certa, antes que o relógio acabe. O que você aprende aqui,
           você faz na sua casa de verdade.
         </p>
       </header>
@@ -141,7 +141,7 @@ export default function App() {
               <ol className="mt-2 list-decimal space-y-1 pl-6 text-folha-900">
                 <li>Escolha a dificuldade e o modo de relógio.</li>
                 <li>Percorra os 5 cômodos e toque (ou use Tab + Enter) nos objetos suspeitos.</li>
-                <li>Para cada foco, escolha a ação que realmente elimina o criadouro — ação errada custa pontos.</li>
+                <li>Para cada foco, escolha a ação que realmente elimina o criadouro, ação errada custa pontos.</li>
                 <li>Elimine todos os focos antes do tempo acabar. Combo de acertos seguidos vale pontos extras.</li>
               </ol>
 
@@ -274,7 +274,7 @@ export default function App() {
                         <button key={f.id} type="button" disabled={eliminado}
                           className={`objeto-cena ${eliminado ? 'eliminado' : 'com-agua'}`}
                           style={{ left: `${f.x}%`, top: `${f.y}%` }}
-                          aria-label={eliminado ? `${f.nome} — foco eliminado` : `Inspecionar: ${f.nome}`}
+                          aria-label={eliminado ? `${f.nome}, foco eliminado` : `Inspecionar: ${f.nome}`}
                           onClick={() => { if (pausado) return; setInspecionando(f); painelRef.current?.focus(); }}>
                           <span className="icone" aria-hidden="true">{eliminado ? '✅' : f.icone}</span>
                           {DIFICULDADES[jogo.dificuldade].mostraRotulos && (
@@ -329,7 +329,7 @@ export default function App() {
                       Desistir e voltar
                     </button>
                   </div>
-                  {pausado && <p className="mt-2 font-bold text-coral-700">Vistoria pausada — relógio e ações parados. Toque em Continuar para retomar.</p>}
+                  {pausado && <p className="mt-2 font-bold text-coral-700">Vistoria pausada, relógio e ações parados. Toque em Continuar para retomar.</p>}
                   {dicaAtual && <p className="mt-2 font-semibold text-folha-800">{dicaAtual}</p>}
                 </>
               )}
@@ -392,7 +392,7 @@ export default function App() {
             Checklist jogável <strong>baseado nas orientações públicas</strong> do Ministério da
             Saúde (10 passos, 01/02/2024; dez dicas, 03/11/2025) e da campanha dos
             10 minutos por semana (nov/2024). Não é uma lista oficial única de 13 itens
-            da Fiocruz ou do Ministério — veja a aba Fontes.
+            da Fiocruz ou do Ministério, veja a aba Fontes.
           </p>
           <div className="mt-4 grid gap-3 sm:grid-cols-2">
             {FOCOS.map((f, i) => (
@@ -434,8 +434,8 @@ export default function App() {
                       <td className="p-3 font-mono">{i + 1}</td>
                       <td className="p-3 font-bold">{r.nome}</td>
                       <td className="p-3 font-mono font-black">{r.pontos}</td>
-                      <td className="p-3">{DIFICULDADES[r.dificuldade].rotulo.split(' — ')[0]}</td>
-                      <td className="p-3">{MODOS[r.modo].rotulo.split(' — ')[0]}</td>
+                      <td className="p-3">{DIFICULDADES[r.dificuldade].rotulo.split(', ')[0]}</td>
+                      <td className="p-3">{MODOS[r.modo].rotulo.split(', ')[0]}</td>
                       <td className="p-3 font-mono">{r.focos}</td>
                       <td className="p-3">{new Date(r.dataISO).toLocaleDateString('pt-BR')}</td>
                     </tr>
@@ -466,11 +466,11 @@ export default function App() {
               <li key={f.url}>
                 <a href={f.url} target="_blank" rel="noopener noreferrer" className="font-bold text-folha-800 underline">
                   {f.titulo}
-                </a>{' '}— {f.data}. Consultado em 13/12/2026.
+                </a>{' '}, {f.data}. Consultado em 13/12/2026.
               </li>
             ))}
           </ul>
-          <h3 className="mt-5 font-bold text-folha-900">O que este jogo é — e o que não é</h3>
+          <h3 className="mt-5 font-bold text-folha-900">O que este jogo é, e o que não é</h3>
           <ul className="mt-1 list-disc space-y-1 pl-6 text-folha-900">
             <li>É um jogo educativo: os 13 focos são um checklist baseado nas orientações públicas acima, não uma lista oficial única de 13 itens.</li>
             <li>Não substitui a vistoria real, o agente de endemias nem orientação médica. Febre e dor atrás dos olhos: procure a Unidade Básica de Saúde.</li>
@@ -481,7 +481,7 @@ export default function App() {
       )}
 
       <footer className="mt-10 text-center text-sm text-folha-900">
-        Dez Minutos — jogo educativo gratuito e de código aberto (MIT), feito por Manoel Victor Duarte.
+        Dez Minutos, jogo educativo gratuito e de código aberto (MIT), feito por Manoel Victor Duarte.
         Reserve 10 minutos por semana: sua casa sem água parada é a melhor vacina contra o mosquito.
       </footer>
     </div>
