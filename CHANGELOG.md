@@ -3,6 +3,12 @@
 Todas as mudanças relevantes deste projeto são registradas aqui.
 Formato baseado em [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/).
 
+## [Não publicado]
+
+### Corrigido
+- Expressões dos testes de interface com um espaço só após a vírgula,
+  como no texto atual da tela, sem o espaço duplo que o lint reprova.
+
 ## [1.0.0] — 2026-12-13
 
 ### Adicionado

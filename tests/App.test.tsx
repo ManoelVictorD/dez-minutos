@@ -10,8 +10,8 @@ describe('App — fluxo jogável', () => {
     render(<App />);
     expect(screen.getByRole('heading', { name: /Dez Minutos/i })).toBeInTheDocument();
     expect(screen.getByRole('button', { name: /Começar a inspeção/i })).toBeInTheDocument();
-    expect(screen.getByText(/Clássico,  10 minutos/i)).toBeInTheDocument();
-    expect(screen.getByText(/Rápido,  2 minutos/i)).toBeInTheDocument();
+    expect(screen.getByText(/Clássico, 10 minutos/i)).toBeInTheDocument();
+    expect(screen.getByText(/Rápido, 2 minutos/i)).toBeInTheDocument();
   });
 
   it('começa a inspeção e mostra cômodos e relógio de 10:00', async () => {
