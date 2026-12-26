@@ -13,3 +13,16 @@
   usuário configurar explicitamente.
 - **Direitos:** apagar os dados locais do navegador encerra o
   tratamento local; dúvidas pelo canal do SECURITY.md.
+## Registro das operações (art. 37, ESP-13, 2026-12-26)
+
+Conferido em `src/lib/storage.ts` e `src/lib/engine.ts`: a partida roda
+no aparelho, sem conta e sem envio, e o único texto livre é o apelido
+que a pessoa digita para o placar local.
+
+| Operação | Dados | Finalidade | Base legal | Compartilhamento | Retenção e medidas |
+|---|---|---|---|---|---|
+| Placar local | Apelido saneado, pontos, focos, tempo e data da partida | Mostrar os melhores resultados no aparelho | Tarefa pedida pela pessoa (art. 7º, V) | Nenhum: `localStorage` local, no máximo 10 recordes | Até limpar o placar ou os dados do site; recorde validado ao ler |
+| Partida em andamento | Focos eliminados, erros, dicas e relógio, só em memória | Conduzir a vistoria | Tarefa pedida pela pessoa (art. 7º, V) | Nenhum | Some ao fechar a aba |
+
+Apelido é opcional e fica no aparelho; não há controlador recebendo
+esse dado. Se um dia houver placar online, este registro muda antes.

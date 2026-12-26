@@ -68,3 +68,31 @@ scanning + push protection, code scanning, branch protection
 anti-force/delete, topics/homepage/descrição coerentes.
 
 N/A só por superfície inexistente, registrado no relatório do grupo 3.
+## Passada ESP-08 a ESP-14 (2026-12-26)
+
+- ESP-08 desktop: N/A. Jogo web sem Electron; nenhum processo desktop
+  decide sobre certificado TLS neste produto.
+- ESP-09 IoT: N/A. Sem firmware ou sensor; os focos são objetos
+  desenhados da casa, não dispositivos conectados.
+- ESP-10 cloud e SRE: PASSA. Orçamento de erro em `docs/SLO.md`,
+  janela de 28 dias e parada de mudanças de conteúdo como consequência.
+- ESP-11 ofensiva: N/A. Sem servidor ou API própria; página estática
+  não emite CORS e não reflete origem alguma.
+- ESP-12 defensiva e AppSec (SSDF PW.7): PASSA, decisão abaixo.
+- ESP-13 privacidade: PASSA. Registro do art. 37 em `PRIVACY.md` com
+  placar local de apelido saneado e partida só em memória.
+- ESP-14 QA: PASSA. `tests/transicao-estado-esp14.test.ts` joga do
+  primeiro foco à vitória e do relógio à derrota, 8 de 8 transições do
+  modelo, com clique depois do fim e foco repetido ignorados.
+
+### Revisão por tipo de mudança (PW.7)
+
+| Mudança | Revisão legível | Análise automatizada existente |
+|---|---|---|
+| Motor, relógio e pontuação | Partida jogada no diff, combo conferido | Vitest com cobertura, ESLint, Semgrep |
+| Foco, cômodo ou explicação | Prevenção conferida contra a fonte citada | Testes de dados e de frescor |
+| Cena e acessibilidade | Captura em celular olhada até o fim | Axe, QA visual e regressão visual |
+| Dependência ou workflow | Lockfile e YAML lidos por inteiro | npm audit, Gitleaks, Scorecard |
+
+Achados desta passada: nenhum foco sem ação correta; lacunas eram de
+registro e de transição de estado, fechadas nos arquivos citados.
