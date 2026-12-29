@@ -92,3 +92,28 @@ mantidos e re-verificados contra o estado atual.
 | AUD-07 Full-stack/contratos | PASSA | Nenhum contrato alterado nesta passada; suíte do repo verde no CI do HEAD resultante. |
 | AUD-08 Arsenal aplicado | PASSA | Classes novas da baseline aplicadas integralmente: matriz CodeQL por linguagem, workflow ativo e padrão anti-race do arsenal. |
 | AUD-09 Cético independente | PASSA | Re-verificação independente: HEAD relido antes do push, CI no HEAD resultante e alertas não-Scorecard conferidos após a publicação. |
+
+## Auditoria especializada — 2026-12-29 (AUD-04: CLS sob rede lenta)
+
+Medição ao vivo sob rede lenta em 320x700 encontrou CLS 0,1269
+(deslocamentos de 0,0291 e 0,0978 com fontes MAIN, NAV e o parágrafo
+do cabeçalho), acima do orçamento de 0,1. Causa confirmada: as
+fontes Fraunces/Inter (font-display: swap, importadas no bundle JS)
+só eram descobertas quando o React montava a tela; em 320px a troca
+da fonte de reserva pela fonte final muda a quebra de linha do
+cabeçalho (o parágrafo tem 5 linhas em Arial e 6 em Inter, medido
+pelos avanços dos arquivos de fonte), empurrando nav e main.
+
+Correção na mesma passada, sem mudar o visual final: plugin no
+`vite.config.ts` injeta `<link rel="preload" as="font">` dos dois
+arquivos latinos com hash no HTML gerado, para o download começar
+junto com o HTML, em paralelo ao bundle; e `src/index.css` ganha
+reservas métricas locais (Segoe UI, Arial, Roboto e DejaVu Sans
+para a Inter; Georgia e DejaVu Serif para a Fraunces) com
+size-adjust e overrides medidos dos woff2, para a quebra de linha
+já nascer igual à final enquanto a fonte web não chega.
+
+Evidência: build local com os dois preloads presentes no
+`dist/index.html`, design-lint OK (68 valores crus, baseline
+inalterada, nenhum valor novo), lint e format-check verdes e suíte
+98/98. Re-medição do CLS ao vivo após a publicação fecha o item.
